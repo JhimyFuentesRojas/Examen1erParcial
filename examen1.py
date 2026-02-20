@@ -35,7 +35,12 @@ cuentas = []
 def crear_cuenta():
     titular = input("Ingrese nombre del titular: ")
     numero = input("Ingrese número de cuenta: ")
-    
+
+    for cuenta in cuentas:
+        if cuenta.numero_cuenta == numero:
+            print("Error: El número de cuenta ya existe.")
+            return 
+
     try:
         saldo = float(input("Ingrese saldo inicial: "))
     except ValueError:
@@ -45,8 +50,6 @@ def crear_cuenta():
     nueva_cuenta = CuentaBancaria(titular, numero, saldo)
     cuentas.append(nueva_cuenta)
     print("Cuenta creada exitosamente.")
-
-
 
 def mostrar_cuentas():
     if len(cuentas) == 0:
